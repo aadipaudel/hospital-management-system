@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor }}{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <h4>{{ doctor }}</h4>
+  <p class="text-muted">{{ doctor.qualification }}</p>
+  <p>Phone: {{ doctor.phone }}</p>
+  <p>Available Days: {{ doctor.available_days }}</p>
+  {% if user.is_patient %}
+  <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book Appointment</a>
+  {% endif %}
+</div>
+{% endblock %}

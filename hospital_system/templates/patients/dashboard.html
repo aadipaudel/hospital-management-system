@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-1">Welcome, {{ patient.user.get_full_name }}</h3>
+<p class="text-muted">Patient Dashboard</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <a href="{% url 'book_appointment' %}" class="text-decoration-none">
+      <div class="card p-3 text-center"><i class="bi bi-calendar-plus fs-2 text-primary"></i><div class="mt-2">Book Appointment</div></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'edit_patient_profile' %}" class="text-decoration-none">
+      <div class="card p-3 text-center"><i class="bi bi-person-gear fs-2 text-success"></i><div class="mt-2">Edit Profile</div></div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{% url 'patient_history' %}" class="text-decoration-none">
+      <div class="card p-3 text-center"><i class="bi bi-clock-history fs-2 text-info"></i><div class="mt-2">Full History</div></div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Recent Appointments</h5>
+      {% for a in appointments %}
+      <div class="border-bottom py-2">
+        <strong>{{ a.doctor }}</strong> &mdash; {{ a.date }} at {{ a.time }}
+        <span class="status-{{ a.status }} float-end text-capitalize">{{ a.status }}</span>
+      </div>
+      {% empty %}
+      <p class="text-muted">No appointments yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Recent Prescriptions</h5>
+      {% for p in prescriptions %}
+      <div class="border-bottom py-2">
+        <a href="{% url 'prescription_detail' p.pk %}">{{ p.appointment.doctor }} &mdash; {{ p.created_at|date:"M d, Y" }}</a>
+      </div>
+      {% empty %}
+      <p class="text-muted">No prescriptions yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

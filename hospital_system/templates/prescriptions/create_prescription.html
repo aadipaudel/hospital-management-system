@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Write Prescription{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h4 class="mb-1"><i class="bi bi-file-medical"></i> Write Prescription</h4>
+      <p class="text-muted">Patient: {{ appointment.patient }} &middot; {{ appointment.date }}</p>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100">Save Prescription &amp; Mark Completed</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

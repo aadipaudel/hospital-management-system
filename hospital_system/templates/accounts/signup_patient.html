@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Patient Sign Up{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4 mt-4">
+      <h3 class="mb-3"><i class="bi bi-person-plus"></i> Patient Registration</h3>
+      <form method="post">
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">First Name</label>
+            {{ form.first_name|default_if_none:"" }}
+            {{ form.first_name.errors }}
+            <input type="text" class="form-control" name="first_name" value="{{ form.first_name.value|default_if_none:'' }}">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" name="last_name" value="{{ form.last_name.value|default_if_none:'' }}">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-control" name="username" value="{{ form.username.value|default_if_none:'' }}">
+          {{ form.username.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" value="{{ form.email.value|default_if_none:'' }}">
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Date of Birth</label>
+            <input type="date" class="form-control" name="date_of_birth" value="{{ form.date_of_birth.value|default_if_none:'' }}">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Gender</label>
+            <select class="form-control" name="gender">
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="O">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input type="text" class="form-control" name="phone" value="{{ form.phone.value|default_if_none:'' }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <textarea class="form-control" name="address" rows="2">{{ form.address.value|default_if_none:'' }}</textarea>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" name="password1">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" name="password2">
+          </div>
+        </div>
+        {% if form.errors %}
+        <div class="alert alert-danger">
+          {{ form.errors }}
+        </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient.user.get_full_name }}{% endblock %}
+{% block content %}
+<div class="card p-4 mb-3">
+  <h4>{{ patient.user.get_full_name }}</h4>
+  <p class="text-muted mb-1">Age: {{ patient.age }} &middot; Gender: {{ patient.get_gender_display }} &middot; Blood Group: {{ patient.blood_group|default:"-" }}</p>
+  <p class="mb-0">Phone: {{ patient.phone }} &middot; Address: {{ patient.address }}</p>
+</div>
+
+<h5>Appointments</h5>
+<table class="table table-hover bg-white mb-4">
+  <thead><tr><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr><td>{{ a.doctor }}</td><td>{{ a.date }}</td><td class="status-{{ a.status }} text-capitalize">{{ a.status }}</td></tr>
+    {% empty %}<tr><td colspan="3" class="text-muted text-center">None</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h5>Prescriptions</h5>
+<ul class="list-group">
+  {% for p in prescriptions %}
+  <li class="list-group-item"><a href="{% url 'prescription_detail' p.pk %}">{{ p.created_at|date:"M d, Y" }} &mdash; {{ p.diagnosis|truncatewords:8 }}</a></li>
+  {% empty %}<li class="list-group-item text-muted">None</li>{% endfor %}
+</ul>
+{% endblock %}
